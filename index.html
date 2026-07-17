@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chronos Relic - Excavation Journal</title>
+    <meta name="description" content="Official archaeological logbook documenting the recovery and analysis of the Chronos Hourglass relic.">
+    <!-- Google Fonts for typography transitioning -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="stars-background"></div>
+    <div class="vignette-overlay"></div>
+    
+    <!-- Main Logbook Parchment Container -->
+    <main class="logbook-container" id="logbook">
+        <header class="log-header">
+            <div class="header-metadata">
+                <span class="meta-item"><strong>CATALOG ID:</strong> CR-9082</span>
+                <span class="meta-item"><strong>EXCAVATION DATE:</strong> 17.07.2026</span>
+                <span class="meta-item"><strong>LOCATION:</strong> Sector 7-G (Deep Rift)</span>
+            </div>
+            <h1 class="main-title">THE CHRONOS RELIC</h1>
+            <p class="subtitle">Excavation Journal & Temporal Observations</p>
+            <div class="divider-line"></div>
+        </header>
+
+        <div class="log-content">
+            <!-- Left Column: Visual Asset and Control Action Buttons -->
+            <section class="artifact-gallery">
+                <div class="image-frame">
+                    <img src="hourglass.png" alt="The Chronos Hourglass Relic" id="artifact-image" class="artifact-img">
+                    <div class="image-overlay-grunge"></div>
+                    <div class="dust-particles"></div>
+                </div>
+                
+                <div class="interaction-controls">
+                    <button class="btn btn-primary" id="btn-inspect">
+                        <span class="btn-text">Inspect Artifact</span>
+                        <div class="crack-overlay"></div>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-translate">
+                        <span class="btn-text">Translate Runes</span>
+                        <div class="crack-overlay"></div>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-sync">
+                        <span class="btn-text">Sync Chronometer</span>
+                        <div class="crack-overlay"></div>
+                    </button>
+                    <button class="btn btn-danger" id="btn-restore">
+                        <span class="btn-text">Restore Time</span>
+                        <div class="crack-overlay"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Column: Journal Logs & Research Notes -->
+            <section class="journal-entries">
+                <article class="journal-log">
+                    <h2 class="section-heading">LOG ENTRY: ENTRY I</h2>
+                    <p class="log-text">
+                        We unearthed the device at 04:12 hours, embedded deep within a crystalline geological layer that predates any known tool-making civilizations. The structure consists of an ornate brass cage framing two blown-glass bulbs. It is completely sealed, yet the interior contains what can only be described as swirling stardust—microscopic luminescent particles that flow upward against gravity when undisturbed.
+                    </p>
+                </article>
+
+                <article class="journal-log">
+                    <h2 class="section-heading">LOG ENTRY: OBSERVATION II</h2>
+                    <p class="log-text">
+                        Preliminary spectral analysis reveals a localized temporal distortion field. Seconds inside the chamber of the device do not align with standard atomic time. The brass gears surrounding the neck rotate in micro-movements, appearing to track astronomical shifts that occurred millions of years ago. The buttons on our field kit seem to react to it, and a strange visual resonance is spreading across our documentation sheets.
+                    </p>
+                </article>
+
+                <article class="journal-log translation-notes">
+                    <h2 class="section-heading">DECIPHERED INSCRIPTION</h2>
+                    <blockquote class="translation-block">
+                        "Tempus edax rerum, tunc et nunc. Qui tangit harenam, tangit aeternitatem."
+                        <cite class="translation-subtext">— Trans: "Time, the devourer of all things, then and now. Who touches the sand, touches eternity."</cite>
+                    </blockquote>
+                </article>
+            </section>
+        </div>
+
+        <footer class="log-footer">
+            <p class="footer-note">DEPT OF ARCHAEOLOGICAL CHRONOLOGY & Temporal Anomalies Research Unit</p>
+            <div class="aging-status-indicator">
+                <span class="indicator-dot" id="status-dot"></span>
+                <span id="aging-status-text">Chronology Status: STABLE</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Collapsible Time Control Panel (Debug overlay) -->
+    <div class="time-control-panel collapsed" id="control-panel">
+        <button class="panel-toggle" id="panel-toggle-btn" aria-label="Toggle control panel">
+            <span class="toggle-icon">⚙</span>
+        </button>
+        <div class="panel-content">
+            <h3>Time Control Panel</h3>
+            <p class="panel-desc">Simulate or speed up the 5-minute aging timeline.</p>
+            
+            <div class="control-row">
+                <label for="time-slider">Elapsed Time: <span id="time-display">0:00</span></label>
+                <input type="range" id="time-slider" min="0" max="300" value="0" class="slider">
+            </div>
+
+            <div class="control-row button-row">
+                <button class="panel-btn" id="panel-play-pause">Pause</button>
+                <button class="panel-btn" id="panel-speed-1x">1x Speed</button>
+                <button class="panel-btn" id="panel-speed-10x">10x Speed</button>
+                <button class="panel-btn" id="panel-reset">Reset</button>
+            </div>
+
+            <div class="milestone-links">
+                <button class="milestone-btn" data-time="0">Pristine (0m)</button>
+                <button class="milestone-btn" data-time="60">1 Min</button>
+                <button class="milestone-btn" data-time="180">3 Min</button>
+                <button class="milestone-btn" data-time="300">Aged (5m)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive modals for logging button clicks -->
+    <div class="modal-backdrop" id="modal-container">
+        <div class="modal-content">
+            <h3 id="modal-title">Artifact Inspected</h3>
+            <p id="modal-text">Details of the relic will appear here.</p>
+            <button class="modal-close" id="modal-close-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
